@@ -18,12 +18,18 @@
   <h1>WebSocket chat</h1>
   <p id="status">Connecting…</p>
   <label>Your name <input id="name" value="Guest"></label>
+  <button id="setName">Set name</button>
   <label>Room <input id="room" value="general"></label>
   <button id="join">Join room</button>
   <ul id="messages"></ul>
   <form id="form">
     <input id="text" placeholder="Type a message" aria-label="Message" autocomplete="off">
     <button id="send" disabled>Send</button>
+  </form>
+  <form id="privateForm">
+    <input id="privateTo" placeholder="Recipient name" aria-label="Recipient name" autocomplete="off">
+    <input id="privateText" placeholder="Private message" aria-label="Private message" autocomplete="off">
+    <button id="sendPrivate" disabled>Send privately</button>
   </form>
   <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
   <script src="app.js"></script>
