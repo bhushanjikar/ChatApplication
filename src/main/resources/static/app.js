@@ -9,8 +9,9 @@ client.onConnect = () => {
   // Listen for broadcasts
   client.subscribe('/topic/messages', frame => {
     const msg = JSON.parse(frame.body);
+    const time = new Date(msg.timestamp).toLocaleTimeString();
     const li = document.createElement('li');
-    li.textContent = `${msg.sender}: ${msg.content}`; // textContent blocks HTML injection
+    li.textContent = `[${time}] ${msg.sender}: ${msg.content}`; // textContent blocks HTML injection
     $('messages').appendChild(li);
     $('messages').scrollTop = $('messages').scrollHeight;
   });
