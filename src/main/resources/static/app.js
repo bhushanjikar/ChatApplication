@@ -11,9 +11,16 @@ client.onConnect = () => {
     const msg = JSON.parse(frame.body);
     const time = new Date(msg.timestamp).toLocaleTimeString();
     const li = document.createElement('li');
-    li.textContent = `[${time}] ${msg.sender}: ${msg.content}`; // textContent blocks HTML injection
+    li.textContent = msg.type === 'JOIN'
+      ? `[${time}] ${msg.sender} joined the chat` // textContent blocks HTML injection
+      : `[${time}] ${msg.sender}: ${msg.content}`;
     $('messages').appendChild(li);
     $('messages').scrollTop = $('messages').scrollHeight;
+  });
+  // Announce this user's arrival
+  client.publish({
+    destination: '/app/addUser',
+    body: JSON.stringify({ sender: $('name').value || 'Guest' })
   });
 };
 
