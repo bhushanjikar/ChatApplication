@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebSocket chat</title>
+  <style>
+    body { font-family: Verdana, sans-serif; max-width: 32rem; margin: 2rem auto; padding: 0 1rem; background: #eef4f3; color: #12302e; }
+    #messages { list-style: none; padding: 1rem; height: 18rem; overflow-y: auto; background: #fff; border: 2px solid #12302e; }
+    input, button { font: inherit; padding: .5rem; border: 2px solid #12302e; }
+    button { background: #12302e; color: #fff; cursor: pointer; }
+    button:disabled { opacity: .5; }
+    form { display: flex; gap: .5rem; }
+    #text { flex: 1; min-width: 0; }
+  </style>
+</head>
+<body>
+  <h1>WebSocket chat</h1>
+  <p id="status">Connecting…</p>
+  <label>Your name <input id="name" value="Guest"></label>
+  <ul id="messages"></ul>
+  <form id="form">
+    <input id="text" placeholder="Type a message" aria-label="Message" autocomplete="off">
+    <button id="send" disabled>Send</button>
+  </form>
+  <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
